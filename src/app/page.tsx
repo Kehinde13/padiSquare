@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { vendors } from "@/lib/data";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import lightLogo from "../../public/assets/lightLogo.svg";
+import lightLogo from "../../public/assets/lightLogo.png";
 import darkLogo from "../../public/assets/darkLogo.svg";
 
 /**
@@ -13,9 +13,9 @@ import darkLogo from "../../public/assets/darkLogo.svg";
  */
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <div className="flex min-h-screen flex-col bg-linear-to-b from-primary/5 to-gray-50 text-gray-900 dark:from-gray-950 dark:to-gray-950 dark:text-gray-100">
       {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-900/70">
+      <header className="bg-white/80 shadow-sm backdrop-blur dark:bg-gray-900/80 dark:shadow-gray-800/50">
         <div className="flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
             <Image
@@ -43,21 +43,20 @@ export default function Home() {
       {/* Main Content */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">
         {/* Hero Section */}
-         {/* Hero Section */}
-        <section className="rounded-2xl border bg-white p-8 dark:border-gray-800 dark:bg-gray-900">
+        <section className="rounded-3xl bg-linear-to-br from-white via-primary/5 to-primary/10 p-8 shadow-lg shadow-primary/10 dark:from-gray-900 dark:to-gray-900 dark:shadow-none">
           <div className="max-w-2xl">
-            <h1 className="text-xl font-bold tracking-tight sm:text-4xl">
+            <h1 className="text-xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-gray-100">
               Discover Amazing Vendors
             </h1>
-            <p className="mt-3 text-sm text-gray-600 dark:text-gray-300 sm:text-lg">
+            <p className="mt-3 text-sm text-gray-700 dark:text-gray-300 sm:text-lg">
               Browse through our curated marketplace of independent vendors. Each store offers unique products and personalized shopping experiences.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-700 dark:text-gray-400">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/20">
                   <span className="text-lg">🏪</span>
                 </div>
-                <span>{vendors.length} Active Vendors</span>
+                <span className="font-medium">{vendors.length} Active Vendors</span>
               </div>
             </div>
           </div>
@@ -77,7 +76,7 @@ export default function Home() {
               {vendors.map((vendor) => (
                 <div
                   key={vendor.slug}
-                  className="overflow-hidden rounded-2xl border bg-white dark:border-gray-800 dark:bg-gray-900"
+                  className="group overflow-hidden rounded-3xl bg-white shadow-md shadow-primary/5 transition-all hover:shadow-xl hover:shadow-primary/10 dark:bg-gray-900 dark:shadow-none"
                 >
                   {/* Hero Image */}
                   <div className="relative h-36">
@@ -88,13 +87,13 @@ export default function Home() {
                       className="object-cover"
                       priority={false}
                     />
-                    <div className="absolute inset-0 bg-black/20" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
                   </div>
 
                   {/* Card Content */}
                   <div className="p-5">
                     <div className="flex items-center gap-3">
-                      <div className="relative h-11 w-11 overflow-hidden rounded-xl border bg-white dark:border-gray-800 dark:bg-gray-950">
+                      <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950">
                         <Image
                           src={vendor.logoUrl}
                           alt={`${vendor.name} logo`}
@@ -103,9 +102,9 @@ export default function Home() {
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate font-semibold">{vendor.name}</p>
-                        <p className="text-xs text-gray-600 dark:text-gray-300">
-                          Slug: <span className="font-medium">{vendor.slug}</span>
+                        <p className="truncate font-semibold text-gray-900 dark:text-gray-100">{vendor.name}</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          <span className="font-medium">{vendor.slug}</span>
                         </p>
                       </div>
                     </div>
@@ -113,13 +112,13 @@ export default function Home() {
                     <div className="mt-4 flex items-center gap-3">
                       <Link
                         href={`/site/${vendor.slug}`}
-                        className="flex-1 rounded-xl bg-primary px-4 py-2 text-center text-sm font-medium text-white hover:opacity-95"
+                        className="flex-1 rounded-2xl bg-primary px-4 py-2.5 text-center text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-md shadow-primary/30 transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/40"
                       >
                         Visit Store
                       </Link>
                       <Link
                         href={`/site/${vendor.slug}?sort=recent&page=1`}
-                        className="rounded-xl border px-4 py-2 text-sm hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-800"
+                        className="rounded-2xl bg-primary/10 px-4 py-2.5 text-sm font-semibold text-gray-700 transition-all hover:bg-primary/20 hover:shadow-sm dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
                       >
                         Products
                       </Link>
@@ -129,7 +128,7 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border bg-white p-10 text-center dark:border-gray-800 dark:bg-gray-900">
+            <div className="rounded-3xl bg-white p-10 text-center shadow-md dark:bg-gray-900">
               <p className="text-lg font-medium">No vendors available</p>
               <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
                 Add vendors in{" "}
@@ -141,11 +140,11 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t bg-white dark:border-gray-800 dark:bg-gray-900">
+      <footer className="bg-white/80 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] backdrop-blur dark:bg-gray-900/80 dark:shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.3)]">
         <div className="px-4 py-6">
           <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-300">
-            <p>Padisquare Mini Sites • Next.js App Router</p>
-            <p className="font-medium text-primary">#159C47</p>
+            <p>Padisquare Mini Sites</p>
+            <p className="font-medium text-primary">&copy; 2026</p>
           </div>
         </div>
       </footer>

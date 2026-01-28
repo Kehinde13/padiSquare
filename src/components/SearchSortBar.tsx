@@ -53,9 +53,9 @@ export function SearchSortBar({
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search products…"
           className="
-            w-full sm:w-80 rounded-xl border px-4 py-2 outline-none
+            w-full sm:w-80 rounded-xl px-4 py-2 outline-none
             bg-white dark:bg-gray-950
-            dark:border-gray-800
+            shadow-md transition-all hover:shadow-lg dark:shadow-none
             focus:ring-2 focus:ring-primary/30
           "
         />
@@ -75,7 +75,7 @@ export function SearchSortBar({
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="rounded-xl border px-3 py-2 text-sm bg-white dark:bg-gray-950 dark:border-gray-800"
+            className="rounded-xl shadow-md transition-all hover:shadow-lg px-3 py-2 text-sm bg-white dark:bg-gray-950 dark:border-gray-800"
           >
             <option value="recent">Most recent</option>
             <option value="price_asc">Price: low → high</option>
@@ -84,7 +84,7 @@ export function SearchSortBar({
 
           <button
             onClick={apply}
-            className="rounded-xl border px-3 py-2 text-sm hover:bg-gray-50 dark:hover:bg-gray-800 bg-white dark:bg-gray-900 dark:border-gray-800"
+            className="rounded-xl shadow-md transition-all hover:shadow-lg px-3 py-2 text-sm bg-white dark:bg-gray-900 dark:border-gray-800"
             disabled={isPending}
           >
             Apply

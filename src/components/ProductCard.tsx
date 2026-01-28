@@ -3,7 +3,7 @@ import { Product } from "@/lib/types";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <div className="rounded-2xl border bg-white p-3 hover:shadow-sm transition-shadow dark:bg-gray-900 dark:border-gray-800">
+    <div className="rounded-2xl bg-white p-3 shadow-md transition-all hover:shadow-lg dark:bg-gray-900 dark:shadow-none">
       <div className="relative aspect-square overflow-hidden rounded-xl bg-gray-50 dark:bg-gray-950">
         <Image src={product.imageUrl} alt={product.name} fill className="object-cover" />
       </div>

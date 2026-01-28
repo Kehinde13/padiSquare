@@ -3,7 +3,7 @@ import { Vendor } from "@/lib/types";
 
 export function VendorHero({ vendor }: { vendor: Vendor }) {
   return (
-    <section className="relative overflow-hidden rounded-2xl border bg-white dark:bg-gray-900 dark:border-gray-800">
+    <section className="relative overflow-hidden rounded-2xl bg-white dark:bg-gray-900 shadow-md transition-all hover:shadow-lg dark:shadow-none">
       {/* Hero image */}
       <div className="relative h-44 sm:h-56">
         <Image
@@ -19,7 +19,7 @@ export function VendorHero({ vendor }: { vendor: Vendor }) {
 
       {/* Vendor header row */}
       <div className="flex items-center gap-4 p-5 sm:p-6">
-        <div className="relative h-14 w-14 overflow-hidden rounded-xl border bg-white dark:bg-gray-950 dark:border-gray-800">
+        <div className="relative h-14 w-14 overflow-hidden rounded-xl bg-white dark:bg-gray-950 shadow-md transition-all hover:shadow-lg dark:shadow-none">
           <Image
             src={vendor.logoUrl}
             alt={`${vendor.name} logo`}
