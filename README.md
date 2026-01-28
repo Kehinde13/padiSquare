@@ -5,11 +5,11 @@ Each vendor gets their own mini site with products, search, sorting, and paginat
 
 ## 🔗 Live Demo
 
-(Add Vercel link here)
+[padiSquare](https://padi-square-eta.vercel.app/)
 
 ## 📦 Repository
 
-(Add GitHub link here)
+[Github](https://github.com/Kehinde13/padiSquare)
 
 ## 🧠 Project Overview
 
